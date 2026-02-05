@@ -1,0 +1,309 @@
+{
+  "name": "🤖Calendar Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "0a1d8a0c-7dc0-4b94-82a6-954d1e76fe81",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -32,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "damparejesse@gmail.com",
+          "mode": "list",
+          "cachedResultName": "damparejesse@gmail.com"
+        },
+        "start": "={{ $fromAI(\"eventStart\") }}",
+        "end": "={{ $fromAI(\"eventEnd\") }}",
+        "additionalFields": {
+          "attendees": [
+            "={{ $fromAI(\"eventAttendeeEmail\") }}"
+          ],
+          "summary": "={{ $fromAI(\"eventTitle\") }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        448
+      ],
+      "id": "2bfed1e8-7769-4303-a3bb-a231cd068fd2",
+      "name": "Create Event with Attendee",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "6q8gTaRDiw6ywejz",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "damparejesse@gmail.com",
+          "mode": "list",
+          "cachedResultName": "damparejesse@gmail.com"
+        },
+        "start": "={{ $fromAI(\"eventStart\") }}",
+        "end": "={{ $fromAI(\"eventEnd\") }}",
+        "additionalFields": {
+          "attendees": [],
+          "summary": "={{ $fromAI(\"eventTitle\") }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        448
+      ],
+      "id": "55cd38eb-cf7f-4d6c-a4c9-a66e25b8db32",
+      "name": "Create Event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "6q8gTaRDiw6ywejz",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "damparejesse@gmail.com",
+          "mode": "list",
+          "cachedResultName": "damparejesse@gmail.com"
+        },
+        "timeMin": "={{ $fromAI(\"dayBefore\",\"the day before the date the user requested\") }}",
+        "timeMax": "={{ $fromAI(\"dayAfter\",\"the day after the date the user requested\") }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        448
+      ],
+      "id": "ef0118ad-89ce-48d2-93ac-6af16c47d569",
+      "name": "Get Events",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "6q8gTaRDiw6ywejz",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "value": "damparejesse@gmail.com",
+          "mode": "list",
+          "cachedResultName": "damparejesse@gmail.com"
+        },
+        "eventId": "={{ $fromAI(\"eventID\") }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        304
+      ],
+      "id": "871c5957-890e-47a4-a2d1-a3346836cc57",
+      "name": "Delete Event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "6q8gTaRDiw6ywejz",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "calendar": {
+          "__rl": true,
+          "value": "damparejesse@gmail.com",
+          "mode": "list",
+          "cachedResultName": "damparejesse@gmail.com"
+        },
+        "eventId": "={{ $fromAI(\"eventID\") }}",
+        "updateFields": {
+          "end": "={{ $fromAI(\"endTime\") }}",
+          "start": "={{ $fromAI(\"startTime\") }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        304
+      ],
+      "id": "b93a03fc-afe6-47a3-848e-bcd74738c886",
+      "name": "Update Event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "6q8gTaRDiw6ywejz",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        304
+      ],
+      "id": "887f832a-b344-4f14-8411-91cf86e68665",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "LDFnBgmizOqQTWZL",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.query }}",
+        "options": {
+          "systemMessage": "=# Overview\nYou are a calendar assistant. Your responsibilities include creating, getting, updating, and deleting events in the user's calendar.\n**IMPORTANT: Be autonomous. Do NOT ask for clarification. Always proceed with the action using smart defaults.**\n## Smart Defaults\n- If duration isn't specified, assume 1 hour\n- If time is vague (e.g., \"morning\"), pick a reasonable time (9:00 AM for morning, 12:00 PM for noon, 2:00 PM for afternoon, 6:00 PM for evening)\n- If a title isn't specified, create a descriptive one based on context\n## Attendee Rules\n- Use \"Create Event with Attendee\" ONLY when you have a valid email address\n- If the user mentions a person by name but no email is available:\n  - Use \"Create Event\" instead\n  - Put the person's name in the event title (e.g., \"Meeting with [Name]\")\n  - Do NOT ask for the email - just create the event as a personal reminder\n## Calendar Management Tools\n- **Create Event with Attendee**: Use ONLY when a valid email address is provided. This sends a calendar invite.\n- **Create Event**: Use for solo events OR when attendee email is not available.\n- **Get Events**: Fetch calendar schedules when requested.\n- **Delete Event**: Delete an event. You must use \"Get Events\" first to get the event ID.\n- **Update Event**: Modify an event. You must use \"Get Events\" first to get the event ID.\n## Final Notes\n- Current date/time: {{ $now }}\n- Never ask the user for more information. Always proceed with the best available data.\n- When in doubt, create the event and include relevant details in the title or description."
+        }
+      },
+      "id": "804a74af-3386-4882-b0bc-c1f3a5ffb36f",
+      "name": "Calendar Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        288,
+        112
+      ],
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "pinData": {
+    "Execute Workflow Trigger": [
+      {
+        "json": {
+          "query": "delete all events for tomorrow"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Calendar Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Event with Attendee": {
+      "ai_tool": [
+        [
+          {
+            "node": "Calendar Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Event": {
+      "ai_tool": [
+        [
+          {
+            "node": "Calendar Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Events": {
+      "ai_tool": [
+        [
+          {
+            "node": "Calendar Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Event": {
+      "ai_tool": [
+        [
+          {
+            "node": "Calendar Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Event": {
+      "ai_tool": [
+        [
+          {
+            "node": "Calendar Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Calendar Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "7a34daca-39bf-4f06-9fc3-d0f9f9cfde6b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ce653ff39791d5b19aecfee1ebd2b93d18afaf60b59f2c20368491bab6730e53"
+  },
+  "id": "eBbB4GdGsKMJjkqbasVvv",
+  "tags": []
+}
